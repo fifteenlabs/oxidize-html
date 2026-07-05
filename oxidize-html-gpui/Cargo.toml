@@ -10,8 +10,12 @@ categories = ["rendering", "gui"]
 readme = "README.md"
 
 [dependencies]
-oxidize-html = { version = "0.1.0" }
-gpui = { version = "0.2.2", optional = true }
+# fifteen: resolve the sibling core crate from this repo (a bare version
+# req would pull it from crates.io when this repo is consumed as a git
+# dependency) and build against the fifteenlabs gpui fork — the same git
+# source appv2 uses, so cargo unifies the two into one gpui.
+oxidize-html = { version = "0.1.1", path = "../oxidize-html" }
+gpui = { git = "https://github.com/fifteenlabs/zed", branch = "fifteen/word-char-slash", optional = true }
 
 [features]
 gpui = ["dep:gpui"]
